@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgDeepBrush" Color="#0D0908"/>
+    <LinearGradientBrush x:Key="BgGradientBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#0D0908" Offset="0.0"/>
+        <GradientStop Color="#1A100D" Offset="0.45"/>
+        <GradientStop Color="#3B160B" Offset="0.82"/>
+        <GradientStop Color="#5C2210" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BgPanelBrush" Color="#CC15100E"/>
+    <SolidColorBrush x:Key="BgInputBrush" Color="#D914100E"/>
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#E5A93C"/>
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#C98A4B"/>
+    <SolidColorBrush x:Key="AccentActionBrush" Color="#D95B26"/>
+    <SolidColorBrush x:Key="BorderHologramBrush" Color="#594333"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4EFE6"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B8AA96"/>
+    <SolidColorBrush x:Key="AlertHostileBrush" Color="#E63946"/>
+
+    <!-- Imagen limpia del menú tribal de Horizon Zero Dawn -->
+    <ImageBrush x:Key="BgWatermarkDrawing"
+                ImageSource="/Assets/Images/tribal_bg.jpg"
+                Stretch="UniformToFill"
+                Opacity="0.68"/>
+</ResourceDictionary>

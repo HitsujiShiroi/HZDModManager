@@ -1,0 +1,1107 @@
+﻿<Window x:Class="HZDModManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:services="clr-namespace:HZDModManager.Services"
+        Title="HORIZON ZERO DAWN COMPLETE EDITION // MOD MANAGER — @Hitsuji Shiroi"
+        Icon="pack://application:,,,/Assets/Images/app_icon.ico"
+        Height="800" Width="1440" MinHeight="700" MinWidth="1240"
+        FontFamily="{StaticResource HorizonDisplayFont}"
+        Background="{DynamicResource BgDeepBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <services:ModCategoryLocalizationConverter x:Key="ModCategoryLocalizationConverter"/>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource BgGradientBrush}">
+        <!-- Fondo dinámico según tema (Imagen Tribal / Hexágonos Foco / Glifos Caldero) -->
+        <Rectangle Fill="{DynamicResource BgWatermarkDrawing}" IsHitTestVisible="False"/>
+        <Rectangle Fill="{StaticResource ScanlinesBrush}" IsHitTestVisible="False"/>
+
+        <Grid Margin="18,12,18,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="56"/>
+            </Grid.RowDefinitions>
+
+            <!-- BARRA SUPERIOR DE PESTAÑAS + BOTONES DE MÚSICA, EFECTOS, TEMA E IDIOMA -->
+            <Border Grid.Row="0" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Pestañas Izquierda -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <RadioButton x:Name="TabBtnMods" Style="{StaticResource HudTabRadioStyle}" IsChecked="True"
+                                     VerticalAlignment="Center" Margin="0,0,12,0" FontSize="13" FontWeight="Bold"
+                                     Foreground="{DynamicResource TextPrimaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconFocus}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.5"
+                                      Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabMods" Text="MODS ACTIVOS" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TabBtnProfiles" Style="{StaticResource HudTabRadioStyle}"
+                                     VerticalAlignment="Center" Margin="0,0,12,0" FontSize="13" FontWeight="SemiBold"
+                                     Foreground="{DynamicResource TextSecondaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCampfire}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.5"
+                                      Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabProfiles" Text="PERFILES" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TabBtnConflicts" Style="{StaticResource HudTabRadioStyle}"
+                                     VerticalAlignment="Center" Margin="0,0,12,0" FontSize="13" FontWeight="SemiBold"
+                                     Foreground="{DynamicResource TextSecondaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconWatcherEye}" Stroke="{DynamicResource AlertHostileBrush}" StrokeThickness="1.5"
+                                      Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabConflicts" Text="CONFLICTOS" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TabBtnPackager" Style="{StaticResource HudTabRadioStyle}"
+                                     VerticalAlignment="Center" Margin="0,0,12,0" FontSize="13" FontWeight="SemiBold"
+                                     Foreground="{DynamicResource TextSecondaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCauldron}" Fill="{DynamicResource AccentPrimaryBrush}"
+                                      Width="15" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabPackager" Text="CALDERO / EXTRAS" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TabBtnSettings" Style="{StaticResource HudTabRadioStyle}"
+                                     VerticalAlignment="Center" Margin="0,0,12,0" FontSize="13" FontWeight="SemiBold"
+                                     Foreground="{DynamicResource TextSecondaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconGear}" Fill="{DynamicResource AccentPrimaryBrush}"
+                                      Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabSettings" Text="AJUSTES / SHADERS" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="TabBtnAbout" Style="{StaticResource HudTabRadioStyle}"
+                                     VerticalAlignment="Center" Margin="0" FontSize="13" FontWeight="SemiBold"
+                                     Foreground="{DynamicResource TextSecondaryBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconGaia}" Fill="{DynamicResource AccentActionBrush}"
+                                      Width="15" Height="15" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtTabAbout" Text="ABOUT" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <!-- Botones Derecha: Música, Efectos, Carpeta, Tema, Idioma -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnToggleMusic" Content="🎵 MÚSICA" Padding="8,5" Margin="0,0,5,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+
+                        <Button x:Name="BtnToggleSfx" Content="🔊 EFECTOS" Padding="8,5" Margin="0,0,6,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+
+                        <Button x:Name="BtnOpenGameFolder" Content="📁 CARPETA JUEGO" Padding="8,5" Margin="0,0,6,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Cursor="Hand"/>
+
+                        <Button x:Name="BtnToggleTheme" Content="◈ MENÚ HZD" Padding="9,5" Margin="0,0,6,0"
+                                Background="Transparent" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+
+                        <ComboBox x:Name="CmbLanguage" Width="118" Height="28" FontSize="11" Cursor="Hand">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding NativeName}" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- VISTA 1: MODS ACTIVOS -->
+            <Grid x:Name="ViewMods" Grid.Row="1" Margin="0,4,0,10" Visibility="Visible">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- PANEL IZQUIERDO: LISTA DE MODS -->
+                <Border Grid.Column="0" Background="{DynamicResource BgPanelBrush}"
+                        BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1">
+                    <Grid>
+                        <TextBlock Text="+" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="5,1,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0.75"/>
+                        <TextBlock Text="+" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,1,5,0" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.75"/>
+                        <TextBlock Text="+" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="5,0,0,2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Opacity="0.75"/>
+                        <TextBlock Text="+" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,5,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Opacity="0.75"/>
+
+                        <DockPanel Margin="12">
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="155"/>
+                                    <ColumnDefinition Width="165"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtSearch" Height="30" Padding="8,4" Background="{DynamicResource BgInputBrush}"
+                                         BorderBrush="{DynamicResource BorderHologramBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                                         VerticalContentAlignment="Center"/>
+                                <ComboBox x:Name="CmbFilter" Grid.Column="1" Margin="8,0,0,0" Height="30" SelectedIndex="0"
+                                          VerticalContentAlignment="Center">
+                                    <ComboBoxItem x:Name="CmbFilterAllItem" Content="Todos los mods"/>
+                                    <ComboBoxItem x:Name="CmbFilterActiveItem" Content="Activos"/>
+                                    <ComboBoxItem x:Name="CmbFilterConflictsItem" Content="Con conflictos"/>
+                                </ComboBox>
+                                <ComboBox x:Name="CmbQuickProfile" Grid.Column="2" Margin="8,0,0,0" Height="30"
+                                          VerticalContentAlignment="Center"/>
+                            </Grid>
+
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" LastChildFill="False">
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                    <Button x:Name="BtnCheckAll" Content="☑ ACTIVAR TODOS" Padding="9,4" Margin="0,0,6,0"
+                                            Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+                                    <Button x:Name="BtnUncheckAll" Content="☐ DESACTIVAR TODOS" Padding="9,4" Margin="0,0,6,0"
+                                            Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Cursor="Hand"/>
+                                    <Button x:Name="BtnDeleteAllMods" Content="✕ ELIMINAR TODOS" Padding="9,4"
+                                            Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Cursor="Hand"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                    <Button x:Name="BtnMoveUp" Content="▲ SUBIR" Padding="9,4" Margin="0,0,6,0"
+                                            Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+                                    <Button x:Name="BtnMoveDown" Content="▼ BAJAR" Padding="9,4"
+                                            Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Grid AllowDrop="True" PreviewDragOver="ModListBox_PreviewDragOver" Drop="ModListBox_Drop">
+                                <ListBox x:Name="ModListBox" Background="Transparent" BorderThickness="0"
+                                         AllowDrop="True" HorizontalContentAlignment="Stretch"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                                    BorderThickness="1" Margin="0,3" Padding="0" Cursor="SizeAll"
+                                                    PreviewMouseLeftButtonDown="ModRow_PreviewMouseLeftButtonDown">
+                                                <Grid Height="54">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="5"/>
+                                                        <ColumnDefinition Width="42"/>
+                                                        <ColumnDefinition Width="32"/>
+                                                        <ColumnDefinition Width="26"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="34"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Rectangle Grid.Column="0" Fill="{Binding RarityBrush}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding FormattedOrder}"
+                                                               FontSize="13" FontWeight="Bold"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <CheckBox Grid.Column="2" IsChecked="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}"
+                                                              Style="{StaticResource FocusTriangleToggle}"
+                                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <Path Grid.Column="3" Data="{Binding CategoryIcon}"
+                                                          Stroke="{Binding RarityBrush}" StrokeThickness="1.5"
+                                                          Width="15" Height="15" Stretch="Uniform"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="4" VerticalAlignment="Center" Margin="6,0">
+                                                        <TextBlock Text="{Binding DisplayName}" FontSize="14" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                        <TextBlock Text="{Binding DeployedFileNamePreview}" FontSize="11"
+                                                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                        <TextBlock Text="{Binding CompatibilityLabel}" FontSize="9" FontWeight="Bold"
+                                                                   Foreground="{DynamicResource AlertHostileBrush}"
+                                                                   Visibility="{Binding IncompatibilityVisibility}"/>
+                                                    </StackPanel>
+                                                    <Path Grid.Column="5" Data="{StaticResource IconWatcherEye}"
+                                                          Stroke="{DynamicResource AlertHostileBrush}" StrokeThickness="1.6"
+                                                          Width="15" Height="15" Stretch="Uniform"
+                                                          Visibility="{Binding ConflictVisibility}"
+                                                          ToolTip="{Binding ConflictSummary}"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <!-- MENSAJE CUANDO NO HAY MODS INSTALADOS -->
+                                <Border x:Name="EmptyModsPanel" Visibility="Collapsed"
+                                        Background="{DynamicResource BgInputBrush}"
+                                        BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        BorderThickness="1"
+                                        Padding="28,24"
+                                        Margin="16"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        MaxWidth="470">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <Path Data="{StaticResource IconFocus}"
+                                              Stroke="{DynamicResource AccentPrimaryBrush}"
+                                              StrokeThickness="2"
+                                              Width="34" Height="34"
+                                              Stretch="Uniform"
+                                              HorizontalAlignment="Center"
+                                              Margin="0,0,0,12"/>
+
+                                        <TextBlock x:Name="TxtEmptyModsTitle"
+                                                   Text="¿AÚN NO TIENES MODS INSTALADOS?"
+                                                   FontSize="15" FontWeight="Bold"
+                                                   Foreground="{DynamicResource AccentPrimaryBrush}"
+                                                   TextAlignment="Center"
+                                                   Margin="0,0,0,8"/>
+
+                                        <TextBlock x:Name="TxtEmptyModsDesc"
+                                                   Text="Conozco un lugar donde puedes explorar y descargar mods para Horizon Zero Dawn, o bien arrastra tus archivos (.zip, .7z, .rar, .hzdmod, .bin) directamente aquí."
+                                                   FontSize="12.5" LineHeight="19"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   Margin="0,0,0,16"/>
+
+                                        <Button x:Name="BtnOpenNexusCatalog"
+                                                Content="🌐 EXPLORAR MODS EN NEXUS MODS"
+                                                Tag="https://www.nexusmods.com/games/horizonzerodawn/mods?sort=downloads"
+                                                Click="OpenExternalLink_Click"
+                                                Padding="16,9"
+                                                HorizontalAlignment="Center"
+                                                Background="{DynamicResource BgPanelBrush}"
+                                                BorderBrush="{DynamicResource AccentActionBrush}"
+                                                BorderThickness="1.5"
+                                                Foreground="{DynamicResource AccentActionBrush}"
+                                                FontSize="12.5" FontWeight="Bold"
+                                                Cursor="Hand"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+
+                <!-- COLUMNA DERECHA DE VIEWMODS -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- BANNER COMPLETE EDITION CON @Hitsuji Shiroi -->
+                    <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}"
+                            BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" ClipToBounds="True">
+                        <Grid>
+                            <Image Source="/Assets/Images/header.jpg" Stretch="UniformToFill" Opacity="0.92"/>
+                            <Border>
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#110D0908" Offset="0.0"/>
+                                        <GradientStop Color="#CC120C0A" Offset="0.72"/>
+                                        <GradientStop Color="#F2120C0A" Offset="1.0"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <DockPanel VerticalAlignment="Bottom" Margin="12,8" LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="pack://application:,,,/Assets/Images/app_icon.png"
+                                               Width="18" Height="18" Margin="0,0,6,0"
+                                               VerticalAlignment="Center"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <TextBlock Text="HZD MOD MANAGER" FontSize="13.5" FontWeight="Bold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="  //  @Hitsuji Shiroi" FontSize="13" FontWeight="Bold"
+                                                   Foreground="{DynamicResource AccentActionBrush}"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="TxtGameVersionBadge" Text="VERSIÓN DETECTADA: v1.11.2.0 // MOTOR DECIMA"
+                                               FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                </StackPanel>
+
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                        BorderThickness="1" Padding="8,3" VerticalAlignment="Center">
+                                    <TextBlock Text="PC DX12" FontSize="10.5" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                </Border>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- INSPECTOR DE MOD ENRIQUECIDO -->
+                    <Border x:Name="InspectorPanel" Grid.Row="1" Margin="0,12,0,0"
+                        Background="{DynamicResource BgInputBrush}"
+                        BorderBrush="{DynamicResource BorderHologramBrush}"
+                        BorderThickness="1" CornerRadius="4" Padding="14">
+                        <Border.Resources>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                                    <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgPanelBrush}"/>
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                                                    <Setter TargetName="Bd" Property="Opacity" Value="0.42"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Border.Resources>
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Cabecera del Inspector -->
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="LblInspectorHeader" Grid.Column="0" Text="Inspector de Mod" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                <Button x:Name="BtnRemoveMod" Grid.Column="1" Content="Eliminar" Padding="10,3" FontSize="11"/>
+                            </Grid>
+
+                            <!-- Título, Autor, Versión y Enlace a Nexus -->
+                            <Border Grid.Row="1" Background="#660A0D12" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="3" Padding="10" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding SelectedMod.DisplayName}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding SelectedMod.CompatibilityLabel}" FontSize="10" FontWeight="Bold"
+                                               Foreground="{DynamicResource AlertHostileBrush}"
+                                               Visibility="{Binding SelectedMod.IncompatibilityVisibility}" Margin="0,3,0,0"/>
+                                    <Grid Margin="0,4,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding MetaSubtitle}" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        <Button x:Name="BtnOpenModSourceUrl" Grid.Column="1" Content="{Binding OpenNexusLabel}" Tag="{Binding SourceUrl}" Visibility="{Binding HasSourceUrl}" Click="OpenExternalLink_Click" Padding="8,2" FontSize="10"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Resumen automático en inglés (sin cuadro vacío debajo) -->
+                            <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                                <TextBlock x:Name="LblInspectorSummaryHeader" Text="¿Qué hace / Qué cambia?" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <Border Background="#660A0D12" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="3" Padding="9">
+                                    <TextBlock Text="{Binding AutoSummary}" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Categoría (Auto-detectada + editable manualmente) y Variación -->
+                            <Grid Grid.Row="3" Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                        <TextBlock x:Name="LblInspectorCategory" Text="Categoría" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CategoryAutoHint}" FontSize="10" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="6,1,0,0"/>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbModCategory" SelectedItem="{Binding SelectedMod.Category}" Height="28">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Converter={StaticResource ModCategoryLocalizationConverter}}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" MinWidth="120">
+                                    <TextBlock x:Name="LblModVariation" Text="Variación" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                    <ComboBox ItemsSource="{Binding SelectedMod.AvailableVariations}" SelectedItem="{Binding SelectedMod.SelectedVariationName}" Height="28"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Archivos del núcleo y rutas Decima detectadas -->
+                            <Grid Grid.Row="4">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="LblCoreListHeader" Grid.Row="0" Text="Archivos del núcleo y rutas Decima" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding CoreAssetLines}" Background="#660A0D12" BorderBrush="{DynamicResource BorderHologramBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="Consolas" FontSize="11" Padding="4"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- VISTA 2: PERFILES -->
+                </Grid>
+            </Grid>
+                <Border x:Name="ViewProfiles" Grid.Row="1" Margin="0,4,0,10" Visibility="Collapsed"
+                    Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="1.2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="TxtProfCreateHeader" Text="CREAR O SOBRESCRIBIR PERFIL DE CARGA" FontSize="15" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="TxtProfCreateDesc" Text="Guarda la combinación exacta de mods activos, variantes elegidas y orden de prioridad para alternar entre partidas o sesiones de Modo Foto."
+                                   TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+
+                        <TextBlock x:Name="TxtProfNameLabel" Text="NOMBRE DEL PERFIL:" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtNewProfileName" Height="34" Padding="10,6" Background="{DynamicResource BgInputBrush}"
+                                 BorderBrush="{DynamicResource BorderHologramBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+
+                        <Button x:Name="BtnSaveProfile" Content="[+] GUARDAR CONFIGURACIÓN ACTUAL COMO PERFIL" Height="38"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Bold" Cursor="Hand"/>
+                    </StackPanel>
+
+                    <DockPanel Grid.Column="2">
+                        <TextBlock x:Name="TxtProfSavedHeader" DockPanel.Dock="Top" Text="PERFILES GUARDADOS EN DATA\PROFILES" FontSize="15" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,12"/>
+
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                            <Button x:Name="BtnLoadProfile" Content="[▶] CARGAR PERFIL SELECCIONADO" Padding="16,8" Margin="0,0,10,0"
+                                    Background="{DynamicResource AccentPrimaryBrush}" Foreground="#0A0E17" FontWeight="Bold" Cursor="Hand"/>
+                            <Button x:Name="BtnDeleteProfile" Content="[✕] ELIMINAR" Padding="14,8"
+                                    Background="Transparent" BorderBrush="{DynamicResource AlertHostileBrush}"
+                                    Foreground="{DynamicResource AlertHostileBrush}" Cursor="Hand"/>
+                        </StackPanel>
+                        <Border DockPanel.Dock="Bottom" Margin="0,10,0,0" Padding="10"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtProfilePreviewHeader" Text="VISTA PREVIA DEL PERFIL" FontSize="10" FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4"/>
+                                <ScrollViewer MaxHeight="90" VerticalScrollBarVisibility="Auto">
+                                    <TextBlock x:Name="TxtProfilePreview" Text="Selecciona un perfil para ver los mods incluidos."
+                                               Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                        <ListBox x:Name="LstProfiles" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" Padding="6"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <!-- VISTA 3: CONFLICTOS -->
+            <Border x:Name="ViewConflicts" Grid.Row="1" Margin="0,4,0,10" Visibility="Collapsed"
+                    Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="24">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtConfHeader" Text="DIAGNÓSTICO DE CONFLICTOS INTERNOS (.CORE)" FontSize="15" FontWeight="Bold"
+                                       Foreground="{DynamicResource AlertHostileBrush}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button x:Name="BtnDiagnoseMods" Content="DIAGNOSTICAR MODS" Padding="12,6" Margin="0,0,6,0"
+                                        Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource AlertHostileBrush}"
+                                        Foreground="{DynamicResource AlertHostileBrush}" FontSize="11" FontWeight="Bold" Cursor="Hand"/>
+                                <Button x:Name="BtnCancelModDiagnostics" Content="CANCELAR" Padding="12,6" IsEnabled="False"
+                                        Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Cursor="Hand"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="TxtDiagnosticStatus" Text="" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtConfDesc" Text="Cuando dos mods activos modifican el mismo recurso interno del motor Decima, el mod ubicado más abajo en la lista (número más alto) sobrescribe al anterior."
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <DataGrid x:Name="GridConflicts" AutoGenerateColumns="False" IsReadOnly="True"
+                                  Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                                  BorderBrush="{DynamicResource BorderHologramBrush}" RowBackground="{DynamicResource BgPanelBrush}"
+                                  AlternatingRowBackground="{DynamicResource BgInputBrush}" GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="{DynamicResource BorderHologramBrush}" HeadersVisibility="Column">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn x:Name="ColConfAsset" Header="RECURSO DECIMA (.CORE)" Binding="{Binding CoreAssetPath}" Width="2*"/>
+                                <DataGridTextColumn x:Name="ColConfOverridden" Header="MOD SOBRESCRITO (PIERDE)" Binding="{Binding OverriddenModName}" Width="1*"/>
+                                <DataGridTextColumn x:Name="ColConfWinner" Header="MOD PRIORITARIO (GANA)" Binding="{Binding WinningModName}" Width="1*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="TxtConflictsEmpty" Text="No se detectaron conflictos entre tus mods activos"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                                   Margin="24" IsHitTestVisible="False" Visibility="Collapsed"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!-- VISTA CALDERO / EMPAQUETADOR Y TALLER DECIMA -->
+            <Grid x:Name="ViewPackager" Grid.Row="1" Visibility="Collapsed" Margin="16">
+                <Grid.Resources>
+                    <!-- Estilo temático para TextBox -->
+                    <Style TargetType="TextBox">
+                        <Setter Property="Background" Value="#660A0D12"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        <Setter Property="CaretBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                        <Setter Property="SelectionBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- Estilo temático para ListBox -->
+                    <Style TargetType="ListBox">
+                        <Setter Property="Background" Value="#660A0D12"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="Padding" Value="4"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBox">
+                                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                                        <ScrollViewer Focusable="False">
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- Estilo temático para botones -->
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                            <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="Bd" Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgPanelBrush}"/>
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderHologramBrush}"/>
+                                            <Setter TargetName="Bd" Property="Opacity" Value="0.42"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Grid.Resources>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- COLUMNA IZQUIERDA: EMPAQUETADOR DE MODS -->
+                <Border Grid.Column="0" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="4" Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock x:Name="TxtPkgHeader" Grid.Row="0" Text="Empaquetador de Mods" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,12"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                            <TextBlock x:Name="TxtPkgNameLabel" Text="Nombre" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtPkgName" Height="30" Padding="8,4"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="2" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="1.2*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock x:Name="TxtPkgAuthorLabel" Text="Autor" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtPkgAuthor" Height="30" Padding="8,4"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="TxtPkgVersionLabel" Text="Versión" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtPkgVersion" Text="1.0.0" Height="30" Padding="8,4"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock x:Name="TxtPkgCategoryLabel" Text="Categoría" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbPkgCategory" Height="30">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource ModCategoryLocalizationConverter}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Grid.Row="3" Margin="0,0,0,8">
+                            <TextBlock x:Name="TxtPkgDescLabel" Text="Descripción" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtPkgDescription" Height="44" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="8,6"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="4" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtPkgCoverPath" Grid.Column="0" IsReadOnly="True" Height="30" Padding="8,4"/>
+                            <Button x:Name="BtnPkgSelectCover" Grid.Column="2" Content="Seleccionar portada" Height="30" Padding="14,0"/>
+                        </Grid>
+
+                        <Grid Grid.Row="5" Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtPkgFilesLabel" Grid.Column="0" Text="Archivos incluidos" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                            <Button x:Name="BtnPkgAddFiles" Grid.Column="2" Content="Añadir archivos" Height="28"/>
+                        </Grid>
+
+                        <ListBox x:Name="LstPkgFiles" Grid.Row="6" Margin="0,0,0,12"/>
+
+                        <Button x:Name="BtnPkgBuildZip" Grid.Row="7" Content="Crear paquete" Height="36" FontWeight="Bold" Background="{DynamicResource AccentPrimaryBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}" Foreground="#0B0E14"/>
+                    </Grid>
+                </Border>
+
+                <!-- COLUMNA DERECHA: TALLER COMPLETO DECIMA ENGINE -->
+                <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <!-- 1. VISTA PREVIA EN VIVO DEL PAQUETE -->
+                        <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtPkgPreviewHeader" Text="Vista previa del paquete" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="84"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Height="84" CornerRadius="2" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1" Background="#660A0D12" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock x:Name="TxtPkgPreviewNoCover" Text="HZD" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                            <Image x:Name="ImgPkgPreviewCover" Stretch="UniformToFill"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtPkgPreviewTitle" Text="Nuevo Mod" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtPkgPreviewMeta" Text="Autor • v1.0.0" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,2,0,4"/>
+                                        <TextBlock x:Name="TxtPkgPreviewDesc" Text="Sin descripción." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" MaxHeight="32" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtPkgPreviewFilesCount" Text="0 archivos incluidos" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 2. INSPECTOR Y VALIDADOR DE .BIN -->
+                        <Border x:Name="BorderBinInspector" AllowDrop="True" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="TxtBinInspectorHeader" Grid.Column="0" Text="Inspector y Validador .bin" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                    <Button x:Name="BtnInspectBinFile" Grid.Column="1" Content="Analizar .bin" Height="26" Padding="12,0"/>
+                                </Grid>
+                                <TextBlock x:Name="TxtBinInspectorStatus" Text="Selecciona o arrastra un archivo .bin para analizar su cabecera y conflictos." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                <Border Background="#660A0D12" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="2" Padding="8">
+                                    <TextBlock x:Name="TxtBinInspectorDetails" Text="Sin archivo analizado." FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 3. FUSIONADOR DE MODS -->
+                        <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtMergerHeader" Text="Fusionador de Mods (.hzdmod)" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="TxtMergerDesc" Text="Combina 2 o más mods compatibles en un único paquete limpio." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                <ListBox x:Name="LstMergeCandidates" MaxHeight="105" Margin="0,0,0,8">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="2"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <Button x:Name="BtnMergeSelectedMods" Content="Fusionar mods seleccionados" Height="28"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 4. TALLER Y CARPETAS DECIMA ENGINE -->
+                        <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" CornerRadius="4" Padding="12">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtDecimaHeader" Text="Taller y Carpetas Decima Engine" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="TxtDecimaDesc" Text="Acceso directo a carpetas clave y limpieza de respaldos temporales." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="8"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Button x:Name="BtnOpenModsRepo" Grid.Row="0" Grid.Column="0" Content="Abrir repositorio" Height="28"/>
+                                    <Button x:Name="BtnOpenPackedFolder" Grid.Row="0" Grid.Column="2" Content="Abrir Packed_DX12" Height="28"/>
+                                    <Button x:Name="BtnOpenSavesFolder" Grid.Row="2" Grid.Column="0" Content="Partidas guardadas" Height="28"/>
+                                    <Button x:Name="BtnCleanWorkshopTemp" Grid.Row="2" Grid.Column="2" Content="Limpiar temporales" Height="28"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- VISTA 6: AJUSTES, NEXUS Y CRASH HELPER -->
+            <Border x:Name="ViewSettings" Grid.Row="1" Margin="0,4,0,10" Visibility="Collapsed"
+                    Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="TxtSetGamePathHeader" Text="RUTA DE HORIZON ZERO DAWN COMPLETE EDITION" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtGamePathDisplay" IsReadOnly="True" Height="30" Padding="8,4"
+                                     Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                     Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <Button x:Name="BtnChangeGamePath" Grid.Column="1" Content="CAMBIAR..." Margin="8,0,0,0" Padding="12,4"
+                                    Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                    Foreground="{DynamicResource TextPrimaryBrush}" Cursor="Hand"/>
+                        </Grid>
+
+                        <TextBlock x:Name="TxtSetNexusHeader" Text="INTEGRACIÓN CON NEXUS MODS (NXM://)" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4"/>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <PasswordBox x:Name="PwdNexusApiKey" Height="30" Padding="8,4" Background="{DynamicResource BgInputBrush}"
+                                         BorderBrush="{DynamicResource BorderHologramBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Button x:Name="BtnValidateNexus" Grid.Column="1" Content="VALIDAR" Margin="8,0,0,0" Padding="10,4"
+                                    Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                    Foreground="{DynamicResource TextPrimaryBrush}" Cursor="Hand"/>
+                            <Button x:Name="BtnRegisterNxm" Grid.Column="2" Content="REGISTRAR NXM://" Margin="8,0,0,0" Padding="12,4"
+                                    Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                    Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="SemiBold" Cursor="Hand"/>
+                            <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,5,0,0">
+                                <TextBlock VerticalAlignment="Center" FontSize="10">
+                                    <Hyperlink x:Name="LinkGetNexusApiKey" NavigateUri="https://www.nexusmods.com/users/myaccount?tab=api"
+                                               RequestNavigate="NexusLink_RequestNavigate" Foreground="{DynamicResource AccentPrimaryBrush}">Obtener API Key en Nexus Mods</Hyperlink>
+                                </TextBlock>
+                                <Button x:Name="BtnPasteNexusApiKey" Content="Pegar" Margin="12,0" Padding="7,1" FontSize="10"
+                                        Background="Transparent" BorderThickness="0" Foreground="{DynamicResource AccentPrimaryBrush}"
+                                        Cursor="Hand" Click="BtnPasteNexusApiKey_Click"/>
+                                <TextBlock VerticalAlignment="Center" FontSize="10">
+                                    <Hyperlink x:Name="LinkNexusHorizonZeroDawn" NavigateUri="https://www.nexusmods.com/horizonzerodawn"
+                                               RequestNavigate="NexusLink_RequestNavigate" Foreground="{DynamicResource TextSecondaryBrush}">Abrir Nexus Mods HZD</Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtNexusStatus" Grid.Row="2" Grid.ColumnSpan="3" Margin="0,5,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap"/>
+                        </Grid>
+
+                        <TextBlock x:Name="TxtSetIniHeader" Text="AJUSTES RÁPIDOS DE GRAPHICSOPTIONS.INI" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8"/>
+
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock x:Name="TxtSetFovLabel" Text="FOV: " Margin="0,0,5,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock x:Name="TxtFovValue" Text="70" DockPanel.Dock="Right"
+                                       Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="Bold"/>
+                        </DockPanel>
+                        <Slider x:Name="SliderFov" Minimum="50" Maximum="110" Value="70" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,10"/>
+
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock x:Name="TxtSetSharpnessLabel" Text="Nitidez: " Margin="0,0,5,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock x:Name="TxtSharpnessValue" Text="0.50" DockPanel.Dock="Right"
+                                       Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="Bold"/>
+                        </DockPanel>
+                        <Slider x:Name="SliderSharpness" Minimum="0" Maximum="1" Value="0.5" TickFrequency="0.05" IsSnapToTickEnabled="True" Margin="0,0,0,12"/>
+
+                        <Button x:Name="BtnSaveIniSettings" Content="GUARDAR AJUSTES" Height="36"
+                                Background="{DynamicResource AccentPrimaryBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Bold" Cursor="Hand"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="2" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="18">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtAudioBehaviorHeader" Text="AUDIO Y COMPORTAMIENTO" FontSize="14" FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,12"/>
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock x:Name="TxtMusicVolumeLabel" Text="Volumen de música: " Margin="0,0,5,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="TxtMusicVolumeValue" Text="30%" DockPanel.Dock="Right"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="Bold"/>
+                            </DockPanel>
+                            <Slider x:Name="SliderMusicVolume" Minimum="0" Maximum="100" Value="30" TickFrequency="1"
+                                    IsSnapToTickEnabled="False" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock x:Name="TxtSfxVolumeLabel" Text="Volumen de efectos: " Margin="0,0,5,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="TxtSfxVolumeValue" Text="55%" DockPanel.Dock="Right"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="Bold"/>
+                            </DockPanel>
+                            <Slider x:Name="SliderSfxVolume" Minimum="0" Maximum="100" Value="55" TickFrequency="1"
+                                    IsSnapToTickEnabled="False" Margin="0,0,0,14"/>
+
+                            <CheckBox x:Name="ChkMinimizeOnGameLaunch" Foreground="{DynamicResource TextSecondaryBrush}">
+                                <TextBlock Text="Minimizar el gestor al iniciar el juego" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- VISTA 7: ABOUT // CRÉDITOS Y REDES -->
+            <Border x:Name="ViewAbout" Grid.Row="1" Margin="0,4,0,10" Visibility="Collapsed"
+                    Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="26">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.35*"/>
+                        <ColumnDefinition Width="26"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                        <Border Padding="14,10" Margin="0,0,0,16" Background="{DynamicResource AccentPrimaryBrush}" BorderBrush="{DynamicResource AccentActionBrush}" BorderThickness="0,0,0,2">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="pack://application:,,,/Assets/Images/app_icon.png"
+                                           Width="30" Height="30" Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="HZD MOD MANAGER" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="  //  @Hitsuji Shiroi" FontSize="18" FontWeight="Bold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtAboutSubtitle"
+                                           Text="GESTOR DE MODS PARA HORIZON ZERO DAWN™ COMPLETE EDITION (MOTOR DECIMA)"
+                                           FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="TxtAboutDescription"
+                                   Text="Herramienta diseñada para organizar, priorizar y desplegar mods (.bin / .hzdmod / .zip) sin sobrescribir archivos originales del juego. Incluye detección automática de conflictos internos (.core), perfiles de carga, empaquetador para creadores, Character Swap y aislamiento binario de fallos."
+                                   FontSize="13.5" LineHeight="21" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,18"/>
+
+                        <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="14">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtAboutSpecsHeader" Text="DATAPOINT // ESPECIFICACIONES TÉCNICAS" FontSize="12" FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="TxtAboutAuthorLine" Text="• Creado y desarrollado por: @Hitsuji Shiroi" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                    <TextBlock x:Name="TxtAboutVersionLine" Text="• Versión del Gestor: v1.0.0 (WPF / .NET 8)" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <Button x:Name="BtnCheckUpdates" Content="↻ Buscar actualizaciones" Margin="8,0,0,0" Padding="8,4"
+                                            Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                            Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" Cursor="Hand"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtAboutCompatLine" Text="• Compatibilidad: Horizon Zero Dawn™ Complete Edition PC (Packed_DX12)" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="TxtAboutNoteLine" Text="• Nota: Proyecto fan-made sin fines de lucro. Horizon Zero Dawn es marca registrada de Guerrilla Games / Sony Interactive Entertainment."
+                                           FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Margin="0,12,0,0" Padding="12" Background="{DynamicResource BgInputBrush}"
+                                BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtQuickShortcutsHeader" Text="Atajos rápidos" FontSize="12" FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="TxtQuickShortcuts" Text="F5  Actualizar&#xA;Supr  Eliminar mod&#xA;Arrastrar y soltar  Importar .bin / .zip / .7z"
+                                           FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <Border Grid.Column="2" VerticalAlignment="Top" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="20">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel VerticalAlignment="Top">
+                                <TextBlock x:Name="TxtAboutConnectHeader" Text="CONECTAR CON @HITSUJI SHIROI" FontSize="14.5" FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentActionBrush}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="TxtAboutConnectDesc" Text="Código fuente, actualizaciones, juegos y redes oficiales:"
+                                           FontSize="12" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+
+                                <Button Content="🐙  GITHUB — github.com/HitsujiShiroi/HZDModManager" Tag="https://github.com/HitsujiShiroi/HZDModManager"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="Bold" Cursor="Hand"/>
+
+                                <Button Content="🎮  ITCH.IO — hitsuji-shiroi.itch.io" Tag="https://hitsuji-shiroi.itch.io"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+
+                                <Button Content="▶️  YOUTUBE — @HitsujiShiroi" Tag="https://www.youtube.com/@HitsujiShiroi"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+
+                                <Button Content="📸  INSTAGRAM — @hitsuji_shiroi" Tag="https://www.instagram.com/hitsuji_shiroi"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+
+                                <Button Content="🎵  TIKTOK — @hitsuji_shiroi" Tag="https://www.tiktok.com/@hitsuji_shiroi"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+
+                                <Button Content="𝕏  X (TWITTER) — @Hitsuji_Shiroii" Tag="https://x.com/Hitsuji_Shiroii"
+                                        Click="OpenExternalLink_Click" Height="36" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+
+                                <Button Content="☕  KO-FI — ko-fi.com/hitsujishiroi" Tag="https://ko-fi.com/hitsujishiroi"
+                                        Click="OpenExternalLink_Click" Height="36" HorizontalContentAlignment="Left" Padding="12,0"
+                                        Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                        Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Cursor="Hand"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- BARRA INFERIOR -->
+            <Border Grid.Row="2" Background="{DynamicResource BgPanelBrush}"
+                    BorderBrush="{DynamicResource BorderHologramBrush}" BorderThickness="1" Padding="14,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Button x:Name="BtnAddMod" Content="[+] AÑADIR MOD" Padding="14,6" Margin="0,0,8,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" Cursor="Hand"/>
+                        <Button x:Name="BtnImportFolder" Content="[+] IMPORTAR CARPETA" Padding="12,6" Margin="0,0,8,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource TextSecondaryBrush}" Cursor="Hand"/>
+                        <Button x:Name="BtnClearShaders" Content="[↻] LIMPIAR SHADERS" Padding="12,6" Margin="0,0,8,0"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource TextSecondaryBrush}" Cursor="Hand"/>
+                        <Button x:Name="BtnRestoreVanilla" Content="[■] RESTAURAR VANILLA" Padding="12,6"
+                                Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderHologramBrush}"
+                                Foreground="{DynamicResource TextSecondaryBrush}" Cursor="Hand"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0">
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock x:Name="TxtStatusTelemetry" Text="LISTO // 0 DE 0 MODS ACTIVOS"
+                                       FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <TextBlock x:Name="TxtFooterGamePath" DockPanel.Dock="Right" Text=""
+                                       FontSize="10.5" Foreground="{DynamicResource AccentPrimaryBrush}"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="360"/>
+                        </DockPanel>
+                        <ProgressBar x:Name="DeployProgressBar" Value="100" Style="{StaticResource FocusSegmentedProgressBar}"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2" x:Name="BtnApplyAndPlay" Content="[▶] APLICAR Y JUGAR" Padding="20,8"
+                            Background="{DynamicResource AccentActionBrush}" BorderThickness="0"
+                            Foreground="#FFFFFF" FontSize="14.5" FontWeight="Bold" Cursor="Hand"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,51 @@
+HZD MOD MANAGER - GUIA RAPIDA / QUICK START GUIDE
+=================================================
+
+ESPANOL
+-------
+
+Requisitos del sistema
+- Windows 10 u 11 de 64 bits.
+- .NET 8.0 Desktop Runtime (x64) [Obligatorio]:
+  https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe
+- Microsoft Visual C++ Redistributable (x64) [Opcional / Bridge]:
+  https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+Si HZDModManager.exe no abre, ejecuta Instalar_Requisitos.bat. El instalador
+comprobara los requisitos e intentara instalarlos con winget. Si winget no esta
+disponible o falla, abrira la descarga oficial de Microsoft correspondiente.
+
+Uso rapido
+1. Extrae todos los archivos de la distribucion en una carpeta fuera de
+   Packed_DX12. No extraigas el gestor dentro de la carpeta de datos del juego.
+2. Abre HZDModManager.exe.
+3. Verifica la ruta de Horizon Zero Dawn Complete Edition en Ajustes. Si no se
+   detecta automaticamente, selecciona la carpeta que contiene
+   HorizonZeroDawn.exe y Packed_DX12.
+4. Importa mods compatibles en formato .bin, .zip, .7z o .rar.
+5. Activa los mods que quieras usar y pulsa "Aplicar y jugar".
+
+
+ENGLISH
+-------
+
+System requirements
+- Windows 10 or Windows 11, 64-bit.
+- .NET 8.0 Desktop Runtime (x64) [Required]:
+  https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe
+- Microsoft Visual C++ Redistributable (x64) [Optional / Bridge]:
+  https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+If HZDModManager.exe does not open, run Instalar_Requisitos.bat. It checks
+requirements and attempts installation with winget. If winget is unavailable or
+installation fails, it opens the corresponding official Microsoft download.
+
+Quick start
+1. Extract all distribution files to a folder outside Packed_DX12. Do not
+   extract the manager into the game's data folder.
+2. Open HZDModManager.exe.
+3. Verify the Horizon Zero Dawn Complete Edition path in Settings. If the game
+   is not detected automatically, select the folder containing
+   HorizonZeroDawn.exe and Packed_DX12.
+4. Import compatible .bin, .zip, .7z, or .rar mods.
+5. Enable the mods you want and click "Apply and Play".

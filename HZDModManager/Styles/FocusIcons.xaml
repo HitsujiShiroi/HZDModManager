@@ -1,0 +1,44 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ICONO PRINCIPAL: El Foco (Triángulo holográfico) -->
+    <Geometry x:Key="IconFocus">
+        M 12,2 L 22,19 L 2,19 Z M 12,7 L 17.5,16.5 L 6.5,16.5 Z M 12,11.5 A 1.8,1.8 0 1 1 11.99,11.5 Z
+    </Geometry>
+
+    <!-- PERFILES: Hoguera de guardado -->
+    <Geometry x:Key="IconCampfire">
+        M 12,2 C 14.5,6 17,8.5 17,12 C 17,14.8 14.8,17 12,17 C 9.2,17 7,14.8 7,12 C 7,9.5 8.8,7.5 10.5,5.5 C 10.2,8 11.5,9.5 12,10.5 C 13,8.5 12.5,5 12,2 Z M 4,20 L 20,17 M 4,17 L 20,20
+    </Geometry>
+
+    <!-- CONFLICTOS Y CATEGORÍA VISUAL: Ojo de Vigía (Watcher) -->
+    <Geometry x:Key="IconWatcherEye">
+        M 2,12 C 5,6.5 9,4.5 12,4.5 C 15,4.5 19,6.5 22,12 C 19,17.5 15,19.5 12,19.5 C 9,19.5 5,17.5 2,12 Z M 12,8.5 A 3.5,3.5 0 1 0 12.01,8.5 Z
+    </Geometry>
+
+    <!-- EMPAQUETADOR: Runa de Caldero (Cauldron) -->
+    <Geometry x:Key="IconCauldron">
+        M 12,2 L 21,18 L 16,18 L 12,11 L 8,18 L 3,18 Z M 9,20 L 15,20 L 12,15 Z
+    </Geometry>
+
+    <!-- AJUSTES / SHADERS: Cabeza de Cuellilargo (Tallneck) -->
+    <Geometry x:Key="IconTallneck">
+        M 3,8 L 12,5 L 21,8 L 19,10 L 5,10 Z M 10,10 L 14,10 L 15,21 L 13,21 L 12,14 L 11,21 L 9,21 Z
+    </Geometry>
+
+    <!-- CATEGORÍA OUTFIT: Hexágono Shield-Weaver -->
+    <Geometry x:Key="IconShieldWeaver">
+        M 12,2 L 20,6.5 L 20,17.5 L 12,22 L 4,17.5 L 4,6.5 Z M 12,6 L 16.5,8.5 L 16.5,15.5 L 12,18 L 7.5,15.5 L 7.5,8.5 Z
+    </Geometry>
+
+    <!-- CATEGORÍA GAMEPLAY: Arco de Cazador -->
+    <Geometry x:Key="IconBow">
+        M 6,3 C 15,6 15,18 6,21 M 6,3 L 6,21 M 4,12 L 20,12 M 17,9 L 20,12 L 17,15
+    </Geometry>
+
+    <!-- CATEGORÍA UTILITY: Esquirla de Metal (Metal Shard) -->
+    <Geometry x:Key="IconMetalShard">
+        M 12,2 L 17,9 L 15,21 L 9,21 L 7,9 Z M 12,2 L 12,21
+    </Geometry>
+
+</ResourceDictionary>

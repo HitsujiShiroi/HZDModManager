@@ -1,0 +1,37 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgDeepBrush" Color="#0A0614"/>
+    <LinearGradientBrush x:Key="BgGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#090512" Offset="0.0"/>
+        <GradientStop Color="#150C2E" Offset="0.48"/>
+        <GradientStop Color="#101D42" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BgPanelBrush" Color="#E6120B24"/>
+    <SolidColorBrush x:Key="BgInputBrush" Color="#0E081C"/>
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#B66DFF"/>
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#4DA8FF"/>
+    <SolidColorBrush x:Key="AccentActionBrush" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="BorderHologramBrush" Color="#432C70"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2ECFF"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A699C9"/>
+    <SolidColorBrush x:Key="AlertHostileBrush" Color="#FF4B7D"/>
+
+    <!-- Fondo vectorial: Glifos y circuitos triangulares de Calderos -->
+    <DrawingBrush x:Key="BgWatermarkDrawing" Stretch="Uniform" AlignmentX="Right" AlignmentY="Bottom" Opacity="0.11">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M 180,290 L 290,110 L 400,290 Z M 225,290 L 290,180 L 355,290 Z M 262,290 L 290,242 L 318,290 Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#B66DFF" Thickness="2.5"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M 80,250 L 140,250 L 175,200 L 235,200 M 345,200 L 405,200 L 440,250">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#4DA8FF" Thickness="2"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../HZDTools.Core/HZDTools.Core/HZDTools.Core.csproj" />
+  <Project Path="../HZDTrainer/HZDTrainer/HZDTrainer.csproj" />
+  <Project Path="HZDModManager/HZDModManager.csproj" />
+</Solution>

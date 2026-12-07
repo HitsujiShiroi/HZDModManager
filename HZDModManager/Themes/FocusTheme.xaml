@@ -1,0 +1,37 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgDeepBrush" Color="#070B12"/>
+    <LinearGradientBrush x:Key="BgGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#060A11" Offset="0.0"/>
+        <GradientStop Color="#0D1726" Offset="0.5"/>
+        <GradientStop Color="#142438" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BgPanelBrush" Color="#E60D1520"/>
+    <SolidColorBrush x:Key="BgInputBrush" Color="#0A111A"/>
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#00D8FF"/>
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#C0CCD8"/>
+    <SolidColorBrush x:Key="AccentActionBrush" Color="#5CE1FF"/>
+    <SolidColorBrush x:Key="BorderHologramBrush" Color="#4A5D73"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#EDF3F8"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9AA8B8"/>
+    <SolidColorBrush x:Key="AlertHostileBrush" Color="#FF4D5E"/>
+
+    <!-- Fondo vectorial: Hexágonos holográficos del Foco (celeste y plateado) -->
+    <DrawingBrush x:Key="BgWatermarkDrawing" TileMode="Tile" Viewport="0,0,150,130" ViewportUnits="Absolute" Opacity="0.08">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M 37.5,0 L 75,21.6 L 75,65 L 37.5,86.6 L 0,65 L 0,21.6 Z M 112.5,43.3 L 150,65 L 150,108.3 L 112.5,130 L 75,108.3 L 75,65 Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#00D8FF" Thickness="1.5"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M 37.5,14 L 62,28 L 62,58 L 37.5,72 L 13,58 L 13,28 Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#C0CCD8" Thickness="1"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>
